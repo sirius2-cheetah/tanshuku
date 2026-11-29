@@ -300,6 +300,26 @@
       margin: 0 auto;
     }
 
+    .hero-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+    }
+
+    .hero-links a {
+      color: var(--text-accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.45);
+      padding-bottom: 1px;
+      transition: opacity 0.15s;
+    }
+
+    .hero-links a:hover {
+      opacity: 0.8;
+    }
+
     /* Segmented Navigation */
     .nav-tabs {
       display: grid;
@@ -1363,7 +1383,10 @@
         <span class="hero-subtitle" id="heroSubtitle">リンク短縮ツール</span>
       </div>
       <p>広告なし、完全無料のリンク短縮ツール。作成したリンクは一覧公開されません。IDと認証情報を持つ本人のみが解析・管理できます。</p>
-       <a href="/利用規約.html">利用規約</a> <a href="/link-edit">リンク先を編集</a>
+      <div class="hero-links">
+        <a href="/利用規約.html">利用規約</a>
+        <a href="/link-edit">リンク先を編集</a>
+      </div>
     </header>
 
     <!-- Navigation -->
@@ -1624,19 +1647,20 @@
           <div class="guide-item">
             <div class="guide-item-title">
               <span class="guide-item-num">7</span>
-              広告なし,完全無料
+              広告なし・完全無料
             </div>
             <p>
               サーバの管理費やドメインの更新費などを極限まで抑えることで、広告なしでの完全無料運用を実現しています。
             </p>
           </div>
+
           <div class="guide-item">
             <div class="guide-item-title">
               <span class="guide-item-num">8</span>
               99.9%以上の高稼働率
             </div>
             <p>
-              世界規模のCDNキャッシュとクラウド基盤を組み合わせた冗長構成により、万が一のサーバー障害時でも短縮リンクのリダイレクトが途切れにくい高稼働率を実現しています。(サービスが常に動いていることを保証するものではありません)
+              世界規模のCDNキャッシュとクラウド基盤を組み合わせた冗長構成により、万が一のサーバー障害時でも短縮リンクのリダイレクトが途切れにくい高稼働率を実現しています。（サービスが常に動いていることを保証するものではありません）
             </p>
           </div>
         </div>
@@ -2026,8 +2050,8 @@
       const PUNYCODE_DISPLAY_MAP = {
         "xn--s7y86k.top": "短縮.top"
       };
-      const rawHost = (window.location.hostname || "a.rcj-k.click").toLowerCase();
-      const displayHost = PUNYCODE_DISPLAY_MAP[rawHost] || window.location.hostname || "a.rcj-k.click";
+      const rawHost = (window.location.hostname || "xn--s7y86k.top").toLowerCase();
+      const displayHost = PUNYCODE_DISPLAY_MAP[rawHost] || window.location.hostname || "短縮.top";
       const protocol = window.location.protocol.startsWith("http") ? window.location.protocol : "https:";
       const baseDisplayOrigin = `${protocol}//${displayHost}`;
 
@@ -2040,7 +2064,6 @@
 
       const heroSubtitleEl = document.getElementById("heroSubtitle");
       heroSubtitleEl.textContent = toolSubtitle;
-      }
 
       document.getElementById("domainPrefix").textContent = baseDisplayOrigin + "/";
       document.getElementById("lookupPrefix").textContent = baseDisplayOrigin + "/";
@@ -2855,7 +2878,7 @@
         } finally {
           createBtn.disabled = false;
           createSpinner.style.display = "none";
-          createBtnText.textContent = "短縮URLを発行する";
+          createBtnText.textContent = "利用規約(上部リンク)に同意して短縮URLを発行する";
         }
       });
 
