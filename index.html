@@ -1363,7 +1363,7 @@
         <span class="hero-subtitle" id="heroSubtitle">リンク短縮ツール</span>
       </div>
       <p>広告なし、完全無料のリンク短縮ツール。作成したリンクは一覧公開されません。IDと認証情報を持つ本人のみが解析・管理できます。</p>
-       <a href="/利用規約.html">利用規約</a>　<a href="/link-edit">リンク先を編集</a>
+       <a href="/利用規約.html">利用規約</a> <a href="/link-edit">リンク先を編集</a>
     </header>
 
     <!-- Navigation -->
@@ -2024,15 +2024,14 @@
       // 1. Domain & Branding Resolution
       // =========================================================
       const PUNYCODE_DISPLAY_MAP = {
-        "xn--s7y86k.top": "短縮.top",
-        "xn--zqs073d.top": "短縮.top"
+        "xn--s7y86k.top": "短縮.top"
       };
       const rawHost = (window.location.hostname || "a.rcj-k.click").toLowerCase();
       const displayHost = PUNYCODE_DISPLAY_MAP[rawHost] || window.location.hostname || "a.rcj-k.click";
       const protocol = window.location.protocol.startsWith("http") ? window.location.protocol : "https:";
       const baseDisplayOrigin = `${protocol}//${displayHost}`;
 
-      const isOfficialMainDomain = rawHost === "xn--s7y86k.top" || rawHost === "xn--zqs073d.top" || displayHost === "短縮.top";
+      const isOfficialMainDomain = rawHost === "xn--s7y86k.top" || displayHost === "短縮.top";
       const toolName = "短縮.top";
       const toolSubtitle = isOfficialMainDomain ? "リンク短縮ツール" : "βテストで公開中!";
 
