@@ -2031,9 +2031,8 @@
       const protocol = window.location.protocol.startsWith("http") ? window.location.protocol : "https:";
       const baseDisplayOrigin = `${protocol}//${displayHost}`;
 
-      const isOfficialMainDomain = rawHost === "xn--s7y86k.top" || displayHost === "短縮.top";
       const toolName = "短縮.top";
-      const toolSubtitle = isOfficialMainDomain ? "リンク短縮ツール" : "βテストで公開中!";
+      const toolSubtitle = "リンク短縮ツール";
 
       document.title = `${toolName} — ${toolSubtitle}`;
       document.getElementById("heroDomain").textContent = displayHost;
@@ -2041,8 +2040,6 @@
 
       const heroSubtitleEl = document.getElementById("heroSubtitle");
       heroSubtitleEl.textContent = toolSubtitle;
-      if (!isOfficialMainDomain) {
-        heroSubtitleEl.classList.add("beta");
       }
 
       document.getElementById("domainPrefix").textContent = baseDisplayOrigin + "/";
