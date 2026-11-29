@@ -2024,6 +2024,7 @@
       // 1. Domain & Branding Resolution
       // =========================================================
       const PUNYCODE_DISPLAY_MAP = {
+        "xn--4gqz91g.top": "短縮.top",
         "xn--zqs073d.top": "短縮.top"
       };
       const rawHost = (window.location.hostname || "a.rcj-k.click").toLowerCase();
@@ -2031,7 +2032,7 @@
       const protocol = window.location.protocol.startsWith("http") ? window.location.protocol : "https:";
       const baseDisplayOrigin = `${protocol}//${displayHost}`;
 
-      const isOfficialMainDomain = rawHost === "xn--zqs073d.top" || displayHost === "短縮.top";
+      const isOfficialMainDomain = rawHost === "xn--4gqz91g.top" || rawHost === "xn--zqs073d.top" || displayHost === "短縮.top";
       const toolName = "短縮.top";
       const toolSubtitle = isOfficialMainDomain ? "リンク短縮ツール" : "βテストで公開中!";
 
