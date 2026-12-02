@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>システム稼働状況 | state.短縮.top</title>
+  <meta name="description" content="短縮.top、file.短縮.top およびバックグラウンドシステムのリアルタイム稼働状況・応答速度モニター" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-border: rgba(16, 185, 129, 0.32);
+      --ok-glow: rgba(16, 185, 129, 0.25);
+
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-glow: rgba(245, 158, 11, 0.25);
+
+      --err: #ef4444;
+      --err-bg: rgba(239, 68, 68, 0.12);
+      --err-border: rgba(239, 68, 68, 0.35);
+      --err-glow: rgba(239, 68, 68, 0.25);
+
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #070b14;
+      --bg-radial-1: rgba(16, 185, 129, 0.08);
+      --bg-radial-2: rgba(56, 189, 248, 0.07);
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-surface-solid: #0f172a;
+      --bg-sub: rgba(30, 41, 59, 0.55);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --bar-empty: rgba(148, 163, 184, 0.15);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f1f5f9;
+      --bg-radial-1: rgba(16, 185, 129, 0.09);
+      --bg-radial-2: rgba(56, 189, 248, 0.09);
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-solid: #ffffff;
+      --bg-sub: #f8fafc;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --shadow-card: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+      --bar-empty: rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 15% 0%, var(--bg-radial-1), transparent 42%),
+        radial-gradient(circle at 85% 10%, var(--bg-radial-2), transparent 42%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-icon {
+      padding: 8px 10px;
+    }
+
+    .spin {
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      border-radius: 18px;
+      padding: 24px 26px;
+      border: 1px solid var(--ok-border);
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--ok-bg) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-banner.status-degraded {
+      border-color: var(--warn-border);
+    }
+    .hero-banner.status-degraded::before {
+      background: linear-gradient(90deg, var(--warn-bg) 0%, transparent 65%);
+    }
+
+    .hero-banner.status-outage {
+      border-color: var(--err-border);
+    }
+    .hero-banner.status-outage::before {
+      background: linear-gradient(90deg, var(--err-bg) 0%, transparent 65%);
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pulse-ring {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 0 var(--ok-glow);
+      animation: pulse 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    .status-degraded .pulse-ring {
+      background: var(--warn);
+      box-shadow: 0 0 0 0 var(--warn-glow);
+    }
+
+    .status-outage .pulse-ring {
+      background: var(--err);
+      box-shadow: 0 0 0 0 var(--err-glow);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 var(--ok-glow); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-status-text {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-meta {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .auto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 780px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Component Cards */
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .service-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .service-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .category-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    .service-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill.operational {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .status-pill.degraded {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    .status-pill.outage {
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1px solid var(--err-border);
+    }
+
+    /* Dual Ping Metrics */
+    .ping-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .ping-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ping-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+    }
+
+    .ping-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .ping-val-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ping-ms {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .ping-quality {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .meter-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bar-empty);
+      margin-top: 7px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    /* 30-day Uptime Bars */
+    .uptime-wrap {
+      margin-top: 4px;
+    }
+
+    .uptime-bars {
+      display: grid;
+      grid-template-columns: repeat(30, 1fr);
+      gap: 4px;
+      height: 28px;
+      align-items: stretch;
+    }
+
+    .u-bar {
+      border-radius: 4px;
+      background: var(--ok);
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      position: relative;
+    }
+
+    .u-bar:hover {
+      transform: scaleY(1.16);
+      filter: brightness(1.15);
+    }
+
+    .u-bar.degraded {
+      background: var(--warn);
+    }
+
+    .u-bar.outage {
+      background: var(--err);
+    }
+
+    .u-bar.empty {
+      background: var(--bar-empty);
+    }
+
+    .uptime-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 7px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Tooltip */
+    .floating-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      min-width: 175px;
+    }
+
+    .floating-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-date {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    /* Incidents */
+    .incident-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .incident-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .incident-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .incident-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .incident-badge {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .incident-badge.investigating {
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .incident-update {
+      padding-left: 12px;
+      border-left: 2px solid var(--border-strong);
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .incident-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    footer {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">ST</div>
+        <div>
+          <div class="brand-title">state.短縮.top</div>
+          <div class="brand-sub">Service Telemetry &amp; Live Latency Monitor</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="retest-btn" class="btn" type="button">
+          <svg id="retest-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+          <span>Live Ping 再計測</span>
+        </button>
+
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="テーマ切替" title="ダーク / ライト切替">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Overall Status Banner -->
+    <section id="hero-banner" class="hero-banner">
+      <div class="hero-left">
+        <div class="pulse-ring"></div>
+        <div>
+          <div id="hero-title" class="hero-status-text">全システム正常稼働中</div>
+          <div id="hero-meta" class="hero-meta">最終サーバー定期監視: 読み込み中...</div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="auto-badge">
+          <span>自動再計測まで</span>
+          <strong id="countdown">60s</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary KPI Cards -->
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">30日間 総合稼働率</div>
+        <div id="kpi-uptime" class="stat-value">--.--%</div>
+        <div class="stat-sub">過去30日間の平均値</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Server Ping 平均</div>
+        <div id="kpi-server-ping" class="stat-value">-- ms</div>
+        <div class="stat-sub">GitHub Actions 監視ノード</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Your Live Ping 平均</div>
+        <div id="kpi-live-ping" class="stat-value">計測中...</div>
+        <div class="stat-sub">あなたのブラウザからのRTT</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">稼働コンポーネント</div>
+        <div id="kpi-components" class="stat-value">- / -</div>
+        <div class="stat-sub">正常応答中のサービス数</div>
+      </div>
+    </section>
+
+    <!-- Services List -->
+    <div class="section-header">
+      <h2 class="section-title">コンポーネント稼働状況 &amp; 応答レイテンシ</h2>
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background: var(--ok);"></span>正常</span>
+        <span class="legend-item"><span class="dot" style="background: var(--warn);"></span>応答遅延</span>
+        <span class="legend-item"><span class="dot" style="background: var(--err);"></span>障害・停止</span>
+      </div>
+    </div>
+
+    <section id="services-list" class="services-list"></section>
+
+    <!-- Incidents & Maintenance -->
+    <div class="section-header">
+      <h2 class="section-title">インシデント・メンテナンス履歴</h2>
+    </div>
+    <section id="incident-list" class="incident-list"></section>
+
+    <footer>
+      <div>Powered by GitHub Actions Hybrid Telemetry</div>
+      <div>
+        <a href="https://短縮.top" target="_blank" rel="noopener">短縮.top</a> ·
+        <a href="https://file.短縮.top" target="_blank" rel="noopener">file.短縮.top</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Interactive Tooltip -->
+  <div id="tooltip" class="floating-tooltip"></div>
+
+  <script>
+    const STATUS_JSON_PATH = './data/status.json';
+    const AUTO_REFRESH_SEC = 60;
+
+    let statusData = null;
+    let livePingResults = {};
+    let countdownSec = AUTO_REFRESH_SEC;
+    let isTesting = false;
+
+    // Theme Management
+    function initTheme() {
+      const saved = localStorage.getItem('state-theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      const theme = saved || (prefersLight ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('state-theme', next);
+    });
+
+    function formatJst(isoString) {
+      if (!isoString) return '不明';
+      const d = new Date(isoString);
+      if (Number.isNaN(d.getTime())) return isoString;
+      return d.toLocaleString('ja-JP', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        timeZone: 'Asia/Tokyo'
+      }) + ' JST';
+    }
+
+    function getStatusLabel(status) {
+      switch (status) {
+        case 'operational': return '正常稼働中';
+        case 'degraded': return '応答遅延';
+        case 'outage': return '障害発生';
+        default: return '確認中';
+      }
+    }
+
+    function getLatencyMeta(ms) {
+      if (ms === null || ms === undefined) {
+        return { label: 'Protected', color: 'var(--text-muted)', percent: 0 };
+      }
+      if (ms < 0) {
+        return { label: 'Unreachable', color: 'var(--err)', percent: 100 };
+      }
+      if (ms <= 150) {
+        return { label: 'Fast', color: 'var(--ok)', percent: Math.max(12, Math.min(35, (ms / 150) * 35)) };
+      }
+      if (ms <= 600) {
+        return { label: 'Good', color: 'var(--ok)', percent: 35 + ((ms - 150) / 450) * 30 };
+      }
+      if (ms <= 2000) {
+        return { label: 'Moderate', color: 'var(--warn)', percent: 65 + ((ms - 600) / 1400) * 25 };
+      }
+      return { label: 'Slow', color: 'var(--err)', percent: 95 };
+    }
+
+    // ブラウザ側からの即時計測 (no-cors によりCORSエラーを回避しつつ到達RTTを実測)
+    async function measureBrowserPing(url) {
+      if (!url) return null;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const start = performance.now();
+      try {
+        const target = new URL(url);
+        target.searchParams.set('_liveping', `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`);
+        await fetch(target.toString(), {
+          method: 'GET',
+          mode: 'no-cors',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        const rtt = Math.round(performance.now() - start);
+        clearTimeout(timer);
+        return Math.max(1, rtt);
+      } catch (e) {
+        clearTimeout(timer);
+        return -1;
+      }
+    }
+
+    async function runAllLivePings() {
+      if (!statusData || isTesting) return;
+      isTesting = true;
+      const btn = document.getElementById('retest-btn');
+      const icon = document.getElementById('retest-icon');
+      btn.disabled = true;
+      icon.classList.add('spin');
+
+      // 同一ホストへの重複リクエストをキャッシュして無駄な通信を防止
+      const urlCache = new Map();
+
+      await Promise.all(
+        statusData.services.map(async (svc) => {
+          if (!svc.publicPingUrl) {
+            livePingResults[svc.id] = null;
+            return;
+          }
+          if (!urlCache.has(svc.publicPingUrl)) {
+            urlCache.set(svc.publicPingUrl, measureBrowserPing(svc.publicPingUrl));
+          }
+          livePingResults[svc.id] = await urlCache.get(svc.publicPingUrl);
+        })
+      );
+
+      renderDashboard();
+      btn.disabled = false;
+      icon.classList.remove('spin');
+      isTesting = false;
+    }
+
+    function renderDashboard() {
+      if (!statusData) return;
+
+      // Hero Banner
+      const hero = document.getElementById('hero-banner');
+      const heroTitle = document.getElementById('hero-title');
+      const heroMeta = document.getElementById('hero-meta');
+
+      hero.className = `hero-banner status-${statusData.overallStatus}`;
+      if (statusData.overallStatus === 'operational') {
+        heroTitle.textContent = '全システム正常稼働中 (All Systems Operational)';
+      } else if (statusData.overallStatus === 'degraded') {
+        heroTitle.textContent = '一部システムで応答遅延が発生しています';
+      } else {
+        heroTitle.textContent = '一部システムで接続障害が発生しています';
+      }
+      heroMeta.textContent = `最終サーバー定期監視: ${formatJst(statusData.generatedAt)}`;
+
+      // KPIs
+      const services = statusData.services || [];
+      const avgUptime = services.length
+        ? (services.reduce((a, s) => a + (s.uptimePercent ?? 100), 0) / services.length).toFixed(2)
+        : '100.00';
+      document.getElementById('kpi-uptime').textContent = `${avgUptime}%`;
+
+      const validServerPings = services
+        .map((s) => s.serverLatencyMs)
+        .filter((v) => typeof v === 'number' && v >= 0);
+      const avgServerPing = validServerPings.length
+        ? Math.round(validServerPings.reduce((a, b) => a + b, 0) / validServerPings.length)
+        : null;
+      document.getElementById('kpi-server-ping').textContent =
+        avgServerPing !== null ? `${avgServerPing} ms` : '-- ms';
+
+      const validLivePings = Object.values(livePingResults).filter(
+        (v) => typeof v === 'number' && v > 0
+      );
+      const avgLivePing = validLivePings.length
+        ? Math.round(validLivePings.reduce((a, b) => a + b, 0) / validLivePings.length)
+        : null;
+      document.getElementById('kpi-live-ping').textContent =
+        avgLivePing !== null ? `${avgLivePing} ms` : '計測中...';
+
+      const operationalCount = services.filter((s) => s.status === 'operational').length;
+      document.getElementById('kpi-components').textContent = `${operationalCount} / ${services.length}`;
+
+      // Services Cards
+      const listEl = document.getElementById('services-list');
+      listEl.innerHTML = '';
+
+      services.forEach((svc) => {
+        const serverMeta = getLatencyMeta(svc.serverLatencyMs);
+        const hasLiveKey = Object.prototype.hasOwnProperty.call(livePingResults, svc.id);
+        const liveVal = hasLiveKey ? livePingResults[svc.id] : undefined;
+        const liveMeta = svc.publicPingUrl
+          ? (liveVal === undefined
+              ? { label: 'Testing...', color: 'var(--accent)', percent: 25 }
+              : getLatencyMeta(liveVal))
+          : { label: 'Server Only', color: 'var(--text-muted)', percent: 0 };
+
+        const liveDisplay = !svc.publicPingUrl
+          ? '非公開エンドポイント'
+          : liveVal === undefined
+            ? '計測中...'
+            : liveVal < 0
+              ? '到達不可'
+              : `${liveVal} ms`;
+
+        const serverDisplay = svc.serverLatencyMs !== null && svc.serverLatencyMs !== undefined
+          ? `${svc.serverLatencyMs} ms`
+          : 'Standby';
+
+        const card = document.createElement('article');
+        card.className = 'service-card';
+
+        const history = svc.history || [];
+        const barsHtml = history.map((day) => {
+          const dayUptime = day.checks > 0 ? ((day.okChecks / day.checks) * 100).toFixed(1) : '100.0';
+          return `<div class="u-bar ${day.status}"
+            data-date="${day.date}"
+            data-status="${getStatusLabel(day.status)}"
+            data-uptime="${dayUptime}%"
+            data-latency="${day.avgLatencyMs ?? '-'} ms"></div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="service-top">
+            <div>
+              <div class="service-title-row">
+                <span class="service-name">${escapeHtml(svc.name)}</span>
+                <span class="category-tag">${escapeHtml(svc.category)}</span>
+              </div>
+              <div class="service-desc">${escapeHtml(svc.description)}</div>
+            </div>
+            <div class="status-pill ${svc.status}">
+              <span class="dot" style="background: currentColor;"></span>
+              <span>${getStatusLabel(svc.status)}</span>
+            </div>
+          </div>
+
+          <div class="ping-grid">
+            <div class="ping-box">
+              <div class="ping-box-head">
+                <span>Server Ping (定期監視)</span>
+                <span>HTTP ${svc.httpStatus || '-'}</span>
+              </div>
+              <div class="ping-val-row">
+                <span class="ping-ms">${serverDisplay}</span>
+                <span class="ping-quality" style="color: ${serverMeta.color};">${serverMeta.label}</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width: ${serverMeta.percent}%; background: ${serverMeta.color};"></div>
+              </div>
+            </div>
+
+            <div class="ping-box">
+              <div class="ping-box-head">
+                <span>Your Live Ping (端末実測)</span>
+                <span>Browser RTT</span>
+              </div>
+              <div class="ping-val-row">
+                <span class="ping-ms">${liveDisplay}</span>
+                <span class="ping-quality" style="color: ${liveMeta.color};">${liveMeta.label}</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width: ${liveMeta.percent}%; background: ${liveMeta.color};"></div>
+              </div>
+            </div>
+
+            <div class="ping-box">
+              <div class="ping-box-head">
+                <span>30日間 稼働率</span>
+                <span>Uptime SLA</span>
+              </div>
+              <div class="ping-val-row">
+                <span class="ping-ms">${Number(svc.uptimePercent ?? 100).toFixed(2)}%</span>
+                <span class="ping-quality" style="color: var(--ok);">30 Days</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width: ${Math.min(100, svc.uptimePercent ?? 100)}%; background: var(--ok);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uptime-wrap">
+            <div class="uptime-bars">${barsHtml}</div>
+            <div class="uptime-footer">
+              <span>30日前</span>
+              <span>${escapeHtml(svc.displayUrl)}</span>
+              <span>今日</span>
+            </div>
+          </div>
+        `;
+
+        listEl.appendChild(card);
+      });
+
+      // Incidents
+      const incList = document.getElementById('incident-list');
+      incList.innerHTML = '';
+      const incidents = statusData.incidents || [];
+
+      if (incidents.length === 0) {
+        incList.innerHTML = `<div class="incident-card"><div class="incident-title">直近の障害・メンテナンス報告はありません。</div></div>`;
+      } else {
+        incidents.forEach((inc) => {
+          const isResolved = inc.status === 'resolved';
+          const updatesHtml = (inc.updates || []).map((u) => `
+            <div class="incident-update">
+              <div class="incident-time">${formatJst(u.timestamp)}</div>
+              <div>${escapeHtml(u.message)}</div>
+            </div>
+          `).join('');
+
+          const item = document.createElement('article');
+          item.className = 'incident-card';
+          item.innerHTML = `
+            <div class="incident-head">
+              <div class="incident-title">${escapeHtml(inc.title)}</div>
+              <span class="incident-badge ${isResolved ? 'resolved' : 'investigating'}">
+                ${isResolved ? '解決済み / 完了' : '対応中'}
+              </span>
+            </div>
+            ${updatesHtml}
+          `;
+          incList.appendChild(item);
+        });
+      }
+
+      bindTooltipEvents();
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function bindTooltipEvents() {
+      const tooltip = document.getElementById('tooltip');
+      const bars = document.querySelectorAll('.u-bar');
+
+      bars.forEach((bar) => {
+        bar.addEventListener('mouseenter', (e) => {
+          const { date, status, uptime, latency } = bar.dataset;
+          tooltip.innerHTML = `
+            <div class="tt-date">${date}</div>
+            <div class="tt-row"><span>状態</span><span>${status}</span></div>
+            <div class="tt-row"><span>稼働率</span><span>${uptime}</span></div>
+            <div class="tt-row"><span>平均応答</span><span>${latency}</span></div>
+          `;
+          tooltip.classList.add('visible');
+          positionTooltip(e);
+        });
+
+        bar.addEventListener('mousemove', positionTooltip);
+
+        bar.addEventListener('mouseleave', () => {
+          tooltip.classList.remove('visible');
+        });
+      });
+    }
+
+    function positionTooltip(e) {
+      const tooltip = document.getElementById('tooltip');
+      const pad = 14;
+      let left = e.clientX + pad;
+      let top = e.clientY - 76;
+      if (left + 190 > window.innerWidth) {
+        left = e.clientX - 190;
+      }
+      if (top < 10) {
+        top = e.clientY + pad;
+      }
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
+    async function loadStatusJson() {
+      try {
+        const res = await fetch(`${STATUS_JSON_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        statusData = await res.json();
+        renderDashboard();
+        await runAllLivePings();
+      } catch (err) {
+        document.getElementById('hero-title').textContent = 'ステータスデータの読み込みに失敗しました';
+        document.getElementById('hero-meta').textContent = err.message;
+      }
+    }
+
+    document.getElementById('retest-btn').addEventListener('click', () => {
+      countdownSec = AUTO_REFRESH_SEC;
+      runAllLivePings();
+    });
+
+    setInterval(() => {
+      countdownSec -= 1;
+      if (countdownSec <= 0) {
+        countdownSec = AUTO_REFRESH_SEC;
+        loadStatusJson();
+      }
+      document.getElementById('countdown').textContent = `${countdownSec}s`;
+    }, 1000);
+
+    initTheme();
+    loadStatusJson();
+  </script>
+</body>
+</html>
