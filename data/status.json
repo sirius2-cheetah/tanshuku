@@ -1,0 +1,926 @@
+{
+  "generatedAt": "2026-12-02T10:03:25.760+09:00",
+  "overallStatus": "operational",
+  "services": [
+    {
+      "id": "tanshuku-web",
+      "name": "短縮.top",
+      "category": "Web Application",
+      "description": "URL短縮メインフロントエンド・リダイレクト処理",
+      "displayUrl": "https://短縮.top",
+      "publicPingUrl": "https://短縮.top",
+      "status": "operational",
+      "httpStatus": 200,
+      "serverLatencyMs": 305,
+      "note": "正常応答",
+      "uptimePercent": 100,
+      "lastCheckedAt": "2026-12-02T10:03:25.760+09:00",
+      "history": [
+        {
+          "date": "2026-11-03",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-04",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-05",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-06",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-07",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-08",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-09",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-10",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-11",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-12",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-13",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-14",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-15",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-16",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-17",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-18",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-19",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-20",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-21",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-22",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-23",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-24",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-25",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-26",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-27",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-28",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-29",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-30",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-12-01",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        },
+        {
+          "date": "2026-12-02",
+          "checks": 2,
+          "okChecks": 2,
+          "avgLatencyMs": 305,
+          "status": "operational"
+        }
+      ]
+    },
+    {
+      "id": "file-tanshuku",
+      "name": "file.短縮.top",
+      "category": "P2P Transfer",
+      "description": "ブラウザ間暗号化ファイル転送サービス",
+      "displayUrl": "https://file.短縮.top",
+      "publicPingUrl": "https://file.短縮.top",
+      "status": "operational",
+      "httpStatus": 200,
+      "serverLatencyMs": 333,
+      "note": "正常応答",
+      "uptimePercent": 100,
+      "lastCheckedAt": "2026-12-02T10:03:25.760+09:00",
+      "history": [
+        {
+          "date": "2026-11-03",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-04",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-05",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-06",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-07",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-08",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-09",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-10",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-11",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-12",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-13",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-14",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-15",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-16",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-17",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-18",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-19",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-20",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-21",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-22",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-23",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-24",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-25",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-26",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-27",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-28",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-29",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-30",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-12-01",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        },
+        {
+          "date": "2026-12-02",
+          "checks": 2,
+          "okChecks": 2,
+          "avgLatencyMs": 333,
+          "status": "operational"
+        }
+      ]
+    },
+    {
+      "id": "bg-gas-api",
+      "name": "BG Processing (GAS)",
+      "category": "Backend / API",
+      "description": "Google Apps Script バックグラウンド処理・データ連携基盤",
+      "displayUrl": "script.google.com (Protected)",
+      "publicPingUrl": null,
+      "status": "operational",
+      "httpStatus": 200,
+      "serverLatencyMs": 1088,
+      "note": "正常応答",
+      "uptimePercent": 100,
+      "lastCheckedAt": "2026-12-02T10:03:25.760+09:00",
+      "history": [
+        {
+          "date": "2026-11-03",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-04",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-05",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-06",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-07",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-08",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-09",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-10",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-11",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-12",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-13",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-14",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-15",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-16",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-17",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-18",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-19",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-20",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-21",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-22",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-23",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-24",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-25",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-26",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-27",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-28",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-29",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-30",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-12-01",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        },
+        {
+          "date": "2026-12-02",
+          "checks": 2,
+          "okChecks": 2,
+          "avgLatencyMs": 1088,
+          "status": "operational"
+        }
+      ]
+    },
+    {
+      "id": "edge-hosting",
+      "name": "Edge & DNS Infrastructure",
+      "category": "Infrastructure",
+      "description": "静的コンテンツ配信・SSL/TLS終端ネットワーク",
+      "displayUrl": "https://短縮.top",
+      "publicPingUrl": "https://短縮.top",
+      "status": "operational",
+      "httpStatus": 200,
+      "serverLatencyMs": 72,
+      "note": "正常応答",
+      "uptimePercent": 100,
+      "lastCheckedAt": "2026-12-02T10:03:25.760+09:00",
+      "history": [
+        {
+          "date": "2026-11-03",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-04",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-05",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-06",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-07",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-08",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-09",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-10",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-11",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-12",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-13",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-14",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-15",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-16",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-17",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-18",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-19",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-20",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-21",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-22",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-23",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-24",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-25",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-26",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-27",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-28",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-29",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-11-30",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-12-01",
+          "checks": 1,
+          "okChecks": 1,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        },
+        {
+          "date": "2026-12-02",
+          "checks": 2,
+          "okChecks": 2,
+          "avgLatencyMs": 72,
+          "status": "operational"
+        }
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-20261201-launch",
+      "title": "file.短縮.top 正式リリース＆監視基盤稼働開始",
+      "status": "resolved",
+      "impact": "none",
+      "createdAt": "2026-12-01T12:00:00+09:00",
+      "resolvedAt": "2026-12-01T12:00:00+09:00",
+      "updates": [
+        {
+          "timestamp": "2026-12-01T12:00:00+09:00",
+          "message": "P2P暗号化ファイル転送サービス file.短縮.top を公開し、各システムの正常稼働を確認しました。"
+        }
+      ]
+    }
+  ]
+}
