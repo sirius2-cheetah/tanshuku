@@ -20,7 +20,7 @@ const SERVICES = [
     displayUrl: 'https://短縮.top',
     checkUrl: 'https://短縮.top',
     publicPingUrl: 'https://短縮.top',
-    degradedThresholdMs: 1800
+    degradedThresholdMs: 3600
   },
   {
     id: 'file-tanshuku',
@@ -30,19 +30,19 @@ const SERVICES = [
     displayUrl: 'https://file.短縮.top',
     checkUrl: 'https://file.短縮.top',
     publicPingUrl: 'https://file.短縮.top',
-    degradedThresholdMs: 1800
+    degradedThresholdMs: 3600
   },
   {
     id: 'bg-gas-api',
-    name: 'BG Processing (GAS)',
+    name: 'BG Processing (Google)',
     category: 'Backend / API',
-    description: 'Google Apps Script バックグラウンド処理・データ連携基盤',
-    displayUrl: 'script.google.com (Protected)',
+    description: 'Google API バックグラウンド処理・データ連携基盤',
+    displayUrl: 'google.com (Protected)',
     // GitHub Secretsの GAS_ENDPOINT_URL を優先使用。未設定ならプレースホルダー判定
     checkUrl: process.env.GAS_ENDPOINT_URL || '',
     // GASのURLを一般公開したくないため null（公開してブラウザ計測したい場合はURLを設定）
     publicPingUrl: null,
-    degradedThresholdMs: 3500
+    degradedThresholdMs: 7000
   },
   {
     id: 'edge-hosting',
@@ -52,7 +52,7 @@ const SERVICES = [
     displayUrl: 'https://短縮.top',
     checkUrl: 'https://短縮.top',
     publicPingUrl: 'https://短縮.top',
-    degradedThresholdMs: 1500
+    degradedThresholdMs: 3000
   }
 ];
 
