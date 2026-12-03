@@ -912,7 +912,7 @@
       "id": "auto-bg-gas-api-1796254511648",
       "title": "BG Processing (GAS) で接続障害を検知",
       "status": "resolved",
-      "impact": "major",
+      "impact": "none",
       "createdAt": "2026-12-03T08:34:59.281+09:00",
       "resolvedAt": "2026-12-03T08:39:57.977+09:00",
       "updates": [
