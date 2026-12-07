@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T03:25:00.548+09:00",
+  "generatedAt": "2026-12-08T03:29:57.872+09:00",
   "overallStatus": "operational",
   "services": [
     {
@@ -11,10 +11,10 @@
       "publicPingUrl": "https://短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 339,
+      "serverLatencyMs": 314,
       "note": "正常応答",
       "uptimePercent": 100,
-      "lastCheckedAt": "2026-12-08T03:25:00.548+09:00",
+      "lastCheckedAt": "2026-12-08T03:29:57.872+09:00",
       "history": [
         {
           "date": "2026-11-09",
@@ -221,8 +221,8 @@
         },
         {
           "date": "2026-12-08",
-          "checks": 42,
-          "okChecks": 42,
+          "checks": 43,
+          "okChecks": 43,
           "avgLatencyMs": 335,
           "status": "operational"
         }
@@ -237,10 +237,10 @@
       "publicPingUrl": "https://file.短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 304,
+      "serverLatencyMs": 481,
       "note": "正常応答",
       "uptimePercent": 100,
-      "lastCheckedAt": "2026-12-08T03:25:00.548+09:00",
+      "lastCheckedAt": "2026-12-08T03:29:57.872+09:00",
       "history": [
         {
           "date": "2026-11-09",
@@ -447,9 +447,9 @@
         },
         {
           "date": "2026-12-08",
-          "checks": 42,
-          "okChecks": 42,
-          "avgLatencyMs": 281,
+          "checks": 43,
+          "okChecks": 43,
+          "avgLatencyMs": 286,
           "status": "operational"
         }
       ]
@@ -463,10 +463,10 @@
       "publicPingUrl": null,
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 1394,
+      "serverLatencyMs": 1333,
       "note": "正常応答",
       "uptimePercent": 99.76,
-      "lastCheckedAt": "2026-12-08T03:25:00.548+09:00",
+      "lastCheckedAt": "2026-12-08T03:29:57.872+09:00",
       "history": [
         {
           "date": "2026-11-09",
@@ -673,8 +673,8 @@
         },
         {
           "date": "2026-12-08",
-          "checks": 42,
-          "okChecks": 42,
+          "checks": 43,
+          "okChecks": 43,
           "avgLatencyMs": 1326,
           "status": "operational"
         }
@@ -692,7 +692,7 @@
       "serverLatencyMs": 59,
       "note": "正常応答",
       "uptimePercent": 100,
-      "lastCheckedAt": "2026-12-08T03:25:00.548+09:00",
+      "lastCheckedAt": "2026-12-08T03:29:57.872+09:00",
       "history": [
         {
           "date": "2026-11-09",
@@ -899,8 +899,8 @@
         },
         {
           "date": "2026-12-08",
-          "checks": 42,
-          "okChecks": 42,
+          "checks": 43,
+          "okChecks": 43,
           "avgLatencyMs": 61,
           "status": "operational"
         }
