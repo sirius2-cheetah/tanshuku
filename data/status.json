@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16T22:10:02.143+09:00",
-  "overallStatus": "operational",
+  "generatedAt": "2026-12-16T22:15:04.899+09:00",
+  "overallStatus": "outage",
   "services": [
     {
       "id": "tanshuku-web",
@@ -9,12 +9,12 @@
       "description": "URL短縮メインフロントエンド・リダイレクト処理",
       "displayUrl": "https://短縮.top",
       "publicPingUrl": "https://短縮.top",
-      "status": "operational",
-      "httpStatus": 200,
-      "serverLatencyMs": 264,
-      "note": "正常応答",
-      "uptimePercent": 99.98,
-      "lastCheckedAt": "2026-12-16T22:10:02.143+09:00",
+      "status": "outage",
+      "httpStatus": 0,
+      "serverLatencyMs": 12000,
+      "note": "接続タイムアウト",
+      "uptimePercent": 99.95,
+      "lastCheckedAt": "2026-12-16T22:15:04.899+09:00",
       "history": [
         {
           "date": "2026-11-17",
@@ -221,9 +221,9 @@
         },
         {
           "date": "2026-12-16",
-          "checks": 264,
+          "checks": 265,
           "okChecks": 263,
-          "avgLatencyMs": 308,
+          "avgLatencyMs": 352,
           "status": "outage"
         }
       ]
@@ -237,10 +237,10 @@
       "publicPingUrl": "https://file.短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 237,
+      "serverLatencyMs": 846,
       "note": "正常応答",
       "uptimePercent": 99.98,
-      "lastCheckedAt": "2026-12-16T22:10:02.143+09:00",
+      "lastCheckedAt": "2026-12-16T22:15:04.899+09:00",
       "history": [
         {
           "date": "2026-11-17",
@@ -447,9 +447,9 @@
         },
         {
           "date": "2026-12-16",
-          "checks": 264,
-          "okChecks": 263,
-          "avgLatencyMs": 301,
+          "checks": 265,
+          "okChecks": 264,
+          "avgLatencyMs": 303,
           "status": "outage"
         }
       ]
@@ -463,10 +463,10 @@
       "publicPingUrl": null,
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 1235,
+      "serverLatencyMs": 999,
       "note": "正常応答",
       "uptimePercent": 99.76,
-      "lastCheckedAt": "2026-12-16T22:10:02.143+09:00",
+      "lastCheckedAt": "2026-12-16T22:15:04.899+09:00",
       "history": [
         {
           "date": "2026-11-17",
@@ -673,9 +673,9 @@
         },
         {
           "date": "2026-12-16",
-          "checks": 264,
-          "okChecks": 264,
-          "avgLatencyMs": 1294,
+          "checks": 265,
+          "okChecks": 265,
+          "avgLatencyMs": 1293,
           "status": "degraded"
         }
       ]
@@ -689,10 +689,10 @@
       "publicPingUrl": "https://短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 40,
+      "serverLatencyMs": 89,
       "note": "正常応答",
       "uptimePercent": 100,
-      "lastCheckedAt": "2026-12-16T22:10:02.143+09:00",
+      "lastCheckedAt": "2026-12-16T22:15:04.899+09:00",
       "history": [
         {
           "date": "2026-11-17",
@@ -899,8 +899,8 @@
         },
         {
           "date": "2026-12-16",
-          "checks": 264,
-          "okChecks": 264,
+          "checks": 265,
+          "okChecks": 265,
           "avgLatencyMs": 83,
           "status": "operational"
         }
@@ -908,6 +908,20 @@
     }
   ],
   "incidents": [
+    {
+      "id": "auto-tanshuku-web-1797426916902",
+      "title": "短縮.top で接続障害を検知",
+      "status": "investigating",
+      "impact": "major",
+      "createdAt": "2026-12-16T22:15:04.899+09:00",
+      "resolvedAt": null,
+      "updates": [
+        {
+          "timestamp": "2026-12-16T22:15:04.899+09:00",
+          "message": "自動監視により異常を検知しました（接続タイムアウト）。"
+        }
+      ]
+    },
     {
       "id": "auto-file-tanshuku-1797422714031",
       "title": "file.短縮.top で接続障害を検知",
