@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T00:31:02.074+09:00",
-  "overallStatus": "operational",
+  "generatedAt": "2026-12-18T00:31:51.635+09:00",
+  "overallStatus": "outage",
   "services": [
     {
       "id": "tanshuku-web",
@@ -11,10 +11,10 @@
       "publicPingUrl": "https://短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 313,
+      "serverLatencyMs": 220,
       "note": "正常応答",
       "uptimePercent": 99.96,
-      "lastCheckedAt": "2026-12-18T00:31:02.074+09:00",
+      "lastCheckedAt": "2026-12-18T00:31:51.635+09:00",
       "history": [
         {
           "date": "2026-11-19",
@@ -221,9 +221,9 @@
         },
         {
           "date": "2026-12-18",
-          "checks": 5,
-          "okChecks": 5,
-          "avgLatencyMs": 329,
+          "checks": 6,
+          "okChecks": 6,
+          "avgLatencyMs": 311,
           "status": "operational"
         }
       ]
@@ -235,12 +235,12 @@
       "description": "ブラウザ間暗号化ファイル転送サービス",
       "displayUrl": "https://file.短縮.top",
       "publicPingUrl": "https://file.短縮.top",
-      "status": "operational",
-      "httpStatus": 200,
-      "serverLatencyMs": 173,
-      "note": "正常応答",
-      "uptimePercent": 99.98,
-      "lastCheckedAt": "2026-12-18T00:31:02.074+09:00",
+      "status": "outage",
+      "httpStatus": 0,
+      "serverLatencyMs": 12000,
+      "note": "接続タイムアウト",
+      "uptimePercent": 99.96,
+      "lastCheckedAt": "2026-12-18T00:31:51.635+09:00",
       "history": [
         {
           "date": "2026-11-19",
@@ -447,10 +447,10 @@
         },
         {
           "date": "2026-12-18",
-          "checks": 5,
+          "checks": 6,
           "okChecks": 5,
-          "avgLatencyMs": 291,
-          "status": "operational"
+          "avgLatencyMs": 2243,
+          "status": "outage"
         }
       ]
     },
@@ -463,10 +463,10 @@
       "publicPingUrl": null,
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 982,
+      "serverLatencyMs": 1099,
       "note": "正常応答",
       "uptimePercent": 99.69,
-      "lastCheckedAt": "2026-12-18T00:31:02.074+09:00",
+      "lastCheckedAt": "2026-12-18T00:31:51.635+09:00",
       "history": [
         {
           "date": "2026-11-19",
@@ -673,9 +673,9 @@
         },
         {
           "date": "2026-12-18",
-          "checks": 5,
-          "okChecks": 5,
-          "avgLatencyMs": 1224,
+          "checks": 6,
+          "okChecks": 6,
+          "avgLatencyMs": 1203,
           "status": "operational"
         }
       ]
@@ -689,10 +689,10 @@
       "publicPingUrl": "https://短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 27,
+      "serverLatencyMs": 232,
       "note": "正常応答",
       "uptimePercent": 100,
-      "lastCheckedAt": "2026-12-18T00:31:02.074+09:00",
+      "lastCheckedAt": "2026-12-18T00:31:51.635+09:00",
       "history": [
         {
           "date": "2026-11-19",
@@ -899,15 +899,29 @@
         },
         {
           "date": "2026-12-18",
-          "checks": 5,
-          "okChecks": 5,
-          "avgLatencyMs": 46,
+          "checks": 6,
+          "okChecks": 6,
+          "avgLatencyMs": 77,
           "status": "operational"
         }
       ]
     }
   ],
   "incidents": [
+    {
+      "id": "auto-file-tanshuku-1797521523857",
+      "title": "file.短縮.top で接続障害を検知",
+      "status": "investigating",
+      "impact": "major",
+      "createdAt": "2026-12-18T00:31:51.635+09:00",
+      "resolvedAt": null,
+      "updates": [
+        {
+          "timestamp": "2026-12-18T00:31:51.635+09:00",
+          "message": "自動監視により異常を検知しました（接続タイムアウト）。"
+        }
+      ]
+    },
     {
       "id": "auto-bg-gas-api-1797460037801",
       "title": "BG Processing (Google) で接続障害を検知",
@@ -1152,24 +1166,6 @@
         },
         {
           "timestamp": "2026-12-04T15:04:59.572+09:00",
-          "message": "自動監視により異常を検知しました（接続タイムアウト）。"
-        }
-      ]
-    },
-    {
-      "id": "auto-bg-gas-api-1796309413360",
-      "title": "BG Processing (Google) で接続障害を検知",
-      "status": "resolved",
-      "impact": "major",
-      "createdAt": "2026-12-03T23:50:00.667+09:00",
-      "resolvedAt": "2026-12-03T23:55:00.250+09:00",
-      "updates": [
-        {
-          "timestamp": "2026-12-03T23:55:00.250+09:00",
-          "message": "正常応答（2463ms）を確認し、自動復旧しました。"
-        },
-        {
-          "timestamp": "2026-12-03T23:50:00.667+09:00",
           "message": "自動監視により異常を検知しました（接続タイムアウト）。"
         }
       ]
