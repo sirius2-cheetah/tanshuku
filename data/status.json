@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T17:43:37.723+09:00",
-  "overallStatus": "operational",
+  "generatedAt": "2026-12-24T17:48:38.659+09:00",
+  "overallStatus": "outage",
   "services": [
     {
       "id": "tanshuku-web",
@@ -9,12 +9,12 @@
       "description": "URL短縮メインフロントエンド・リダイレクト処理",
       "displayUrl": "https://短縮.top",
       "publicPingUrl": "https://短縮.top",
-      "status": "operational",
-      "httpStatus": 200,
-      "serverLatencyMs": 277,
-      "note": "正常応答",
-      "uptimePercent": 99.94,
-      "lastCheckedAt": "2026-12-24T17:43:37.723+09:00",
+      "status": "outage",
+      "httpStatus": 503,
+      "serverLatencyMs": 231,
+      "note": "HTTPエラー応答 (503)",
+      "uptimePercent": 99.92,
+      "lastCheckedAt": "2026-12-24T17:48:38.659+09:00",
       "history": [
         {
           "date": "2026-11-25",
@@ -221,10 +221,10 @@
         },
         {
           "date": "2026-12-24",
-          "checks": 217,
+          "checks": 218,
           "okChecks": 217,
           "avgLatencyMs": 319,
-          "status": "operational"
+          "status": "outage"
         }
       ]
     },
@@ -237,10 +237,10 @@
       "publicPingUrl": "https://file.短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 90,
+      "serverLatencyMs": 217,
       "note": "正常応答",
       "uptimePercent": 99.95,
-      "lastCheckedAt": "2026-12-24T17:43:37.723+09:00",
+      "lastCheckedAt": "2026-12-24T17:48:38.659+09:00",
       "history": [
         {
           "date": "2026-11-25",
@@ -447,8 +447,8 @@
         },
         {
           "date": "2026-12-24",
-          "checks": 217,
-          "okChecks": 217,
+          "checks": 218,
+          "okChecks": 218,
           "avgLatencyMs": 204,
           "status": "operational"
         }
@@ -463,10 +463,10 @@
       "publicPingUrl": null,
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 1071,
+      "serverLatencyMs": 1508,
       "note": "正常応答",
       "uptimePercent": 99.75,
-      "lastCheckedAt": "2026-12-24T17:43:37.723+09:00",
+      "lastCheckedAt": "2026-12-24T17:48:38.659+09:00",
       "history": [
         {
           "date": "2026-11-25",
@@ -673,9 +673,9 @@
         },
         {
           "date": "2026-12-24",
-          "checks": 217,
-          "okChecks": 217,
-          "avgLatencyMs": 1196,
+          "checks": 218,
+          "okChecks": 218,
+          "avgLatencyMs": 1197,
           "status": "operational"
         }
       ]
@@ -689,10 +689,10 @@
       "publicPingUrl": "https://短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 18,
+      "serverLatencyMs": 205,
       "note": "正常応答",
       "uptimePercent": 100,
-      "lastCheckedAt": "2026-12-24T17:43:37.723+09:00",
+      "lastCheckedAt": "2026-12-24T17:48:38.659+09:00",
       "history": [
         {
           "date": "2026-11-25",
@@ -899,15 +899,29 @@
         },
         {
           "date": "2026-12-24",
-          "checks": 217,
-          "okChecks": 217,
-          "avgLatencyMs": 57,
+          "checks": 218,
+          "okChecks": 218,
+          "avgLatencyMs": 58,
           "status": "operational"
         }
       ]
     }
   ],
   "incidents": [
+    {
+      "id": "auto-tanshuku-web-1798102118892",
+      "title": "短縮.top で接続障害を検知",
+      "status": "investigating",
+      "impact": "major",
+      "createdAt": "2026-12-24T17:48:38.659+09:00",
+      "resolvedAt": null,
+      "updates": [
+        {
+          "timestamp": "2026-12-24T17:48:38.659+09:00",
+          "message": "自動監視により異常を検知しました（HTTPエラー応答 (503)）。"
+        }
+      ]
+    },
     {
       "id": "auto-tanshuku-web-1797952205695",
       "title": "短縮.top で接続障害を検知",
@@ -1152,24 +1166,6 @@
         },
         {
           "timestamp": "2026-12-11T02:45:02.240+09:00",
-          "message": "自動監視により異常を検知しました（接続タイムアウト）。"
-        }
-      ]
-    },
-    {
-      "id": "auto-bg-gas-api-1796913311771",
-      "title": "BG Processing (Google) で接続障害を検知",
-      "status": "resolved",
-      "impact": "major",
-      "createdAt": "2026-12-10T23:34:59.217+09:00",
-      "resolvedAt": "2026-12-10T23:40:03.843+09:00",
-      "updates": [
-        {
-          "timestamp": "2026-12-10T23:40:03.843+09:00",
-          "message": "正常応答（1237ms）を確認し、自動復旧しました。"
-        },
-        {
-          "timestamp": "2026-12-10T23:34:59.217+09:00",
           "message": "自動監視により異常を検知しました（接続タイムアウト）。"
         }
       ]
