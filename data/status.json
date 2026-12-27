@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T16:38:39.840+09:00",
-  "overallStatus": "outage",
+  "generatedAt": "2026-12-27T16:43:42.111+09:00",
+  "overallStatus": "operational",
   "services": [
     {
       "id": "tanshuku-web",
@@ -11,10 +11,10 @@
       "publicPingUrl": "https://短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 244,
+      "serverLatencyMs": 340,
       "note": "正常応答",
       "uptimePercent": 99.93,
-      "lastCheckedAt": "2026-12-27T16:38:39.840+09:00",
+      "lastCheckedAt": "2026-12-27T16:43:42.111+09:00",
       "history": [
         {
           "date": "2026-11-28",
@@ -221,8 +221,8 @@
         },
         {
           "date": "2026-12-27",
-          "checks": 204,
-          "okChecks": 204,
+          "checks": 205,
+          "okChecks": 205,
           "avgLatencyMs": 284,
           "status": "operational"
         }
@@ -237,10 +237,10 @@
       "publicPingUrl": "https://file.短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 200,
+      "serverLatencyMs": 178,
       "note": "正常応答",
       "uptimePercent": 99.96,
-      "lastCheckedAt": "2026-12-27T16:38:39.840+09:00",
+      "lastCheckedAt": "2026-12-27T16:43:42.111+09:00",
       "history": [
         {
           "date": "2026-11-28",
@@ -447,8 +447,8 @@
         },
         {
           "date": "2026-12-27",
-          "checks": 204,
-          "okChecks": 204,
+          "checks": 205,
+          "okChecks": 205,
           "avgLatencyMs": 184,
           "status": "operational"
         }
@@ -461,12 +461,12 @@
       "description": "Google API バックグラウンド処理・データ連携基盤",
       "displayUrl": "google.com (Protected)",
       "publicPingUrl": null,
-      "status": "outage",
-      "httpStatus": 0,
-      "serverLatencyMs": 274,
-      "note": "接続エラー: fetch failed",
+      "status": "operational",
+      "httpStatus": 200,
+      "serverLatencyMs": 1068,
+      "note": "正常応答",
       "uptimePercent": 99.75,
-      "lastCheckedAt": "2026-12-27T16:38:39.840+09:00",
+      "lastCheckedAt": "2026-12-27T16:43:42.111+09:00",
       "history": [
         {
           "date": "2026-11-28",
@@ -673,8 +673,8 @@
         },
         {
           "date": "2026-12-27",
-          "checks": 204,
-          "okChecks": 202,
+          "checks": 205,
+          "okChecks": 203,
           "avgLatencyMs": 1102,
           "status": "outage"
         }
@@ -689,10 +689,10 @@
       "publicPingUrl": "https://短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 41,
+      "serverLatencyMs": 28,
       "note": "正常応答",
       "uptimePercent": 100,
-      "lastCheckedAt": "2026-12-27T16:38:39.840+09:00",
+      "lastCheckedAt": "2026-12-27T16:43:42.111+09:00",
       "history": [
         {
           "date": "2026-11-28",
@@ -899,8 +899,8 @@
         },
         {
           "date": "2026-12-27",
-          "checks": 204,
-          "okChecks": 204,
+          "checks": 205,
+          "okChecks": 205,
           "avgLatencyMs": 39,
           "status": "operational"
         }
@@ -911,11 +911,15 @@
     {
       "id": "auto-bg-gas-api-1798357120560",
       "title": "BG Processing (Google) で接続障害を検知",
-      "status": "investigating",
+      "status": "resolved",
       "impact": "major",
       "createdAt": "2026-12-27T16:38:39.840+09:00",
-      "resolvedAt": null,
+      "resolvedAt": "2026-12-27T16:43:42.111+09:00",
       "updates": [
+        {
+          "timestamp": "2026-12-27T16:43:42.111+09:00",
+          "message": "正常応答（1068ms）を確認し、自動復旧しました。"
+        },
         {
           "timestamp": "2026-12-27T16:38:39.840+09:00",
           "message": "自動監視により異常を検知しました（接続エラー: fetch failed）。"
