@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T16:33:38.280+09:00",
+  "generatedAt": "2026-12-29T16:38:38.604+09:00",
   "overallStatus": "operational",
   "services": [
     {
@@ -11,10 +11,10 @@
       "publicPingUrl": "https://短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 297,
+      "serverLatencyMs": 366,
       "note": "正常応答",
       "uptimePercent": 99.94,
-      "lastCheckedAt": "2026-12-29T16:33:38.280+09:00",
+      "lastCheckedAt": "2026-12-29T16:38:38.604+09:00",
       "history": [
         {
           "date": "2026-11-30",
@@ -221,8 +221,8 @@
         },
         {
           "date": "2026-12-29",
-          "checks": 197,
-          "okChecks": 197,
+          "checks": 198,
+          "okChecks": 198,
           "avgLatencyMs": 311,
           "status": "operational"
         }
@@ -237,10 +237,10 @@
       "publicPingUrl": "https://file.短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 126,
+      "serverLatencyMs": 132,
       "note": "正常応答",
       "uptimePercent": 99.96,
-      "lastCheckedAt": "2026-12-29T16:33:38.280+09:00",
+      "lastCheckedAt": "2026-12-29T16:38:38.604+09:00",
       "history": [
         {
           "date": "2026-11-30",
@@ -447,8 +447,8 @@
         },
         {
           "date": "2026-12-29",
-          "checks": 197,
-          "okChecks": 197,
+          "checks": 198,
+          "okChecks": 198,
           "avgLatencyMs": 215,
           "status": "operational"
         }
@@ -463,10 +463,10 @@
       "publicPingUrl": null,
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 1180,
+      "serverLatencyMs": 1655,
       "note": "正常応答",
       "uptimePercent": 99.76,
-      "lastCheckedAt": "2026-12-29T16:33:38.280+09:00",
+      "lastCheckedAt": "2026-12-29T16:38:38.604+09:00",
       "history": [
         {
           "date": "2026-11-30",
@@ -673,9 +673,9 @@
         },
         {
           "date": "2026-12-29",
-          "checks": 197,
-          "okChecks": 197,
-          "avgLatencyMs": 1180,
+          "checks": 198,
+          "okChecks": 198,
+          "avgLatencyMs": 1182,
           "status": "operational"
         }
       ]
@@ -689,10 +689,10 @@
       "publicPingUrl": "https://短縮.top",
       "status": "operational",
       "httpStatus": 200,
-      "serverLatencyMs": 42,
+      "serverLatencyMs": 33,
       "note": "正常応答",
       "uptimePercent": 100,
-      "lastCheckedAt": "2026-12-29T16:33:38.280+09:00",
+      "lastCheckedAt": "2026-12-29T16:38:38.604+09:00",
       "history": [
         {
           "date": "2026-11-30",
@@ -899,8 +899,8 @@
         },
         {
           "date": "2026-12-29",
-          "checks": 197,
-          "okChecks": 197,
+          "checks": 198,
+          "okChecks": 198,
           "avgLatencyMs": 54,
           "status": "operational"
         }
